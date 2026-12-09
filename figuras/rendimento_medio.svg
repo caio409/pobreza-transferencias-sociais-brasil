@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="100" y="38" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172554">Rendimento médio domiciliar per capita</text>
+  <text x="100" y="62" font-family="Arial,sans-serif" font-size="14" fill="#475569">Valores em reais médios de 2024 | Publicação de origem do IBGE</text><line x1="100" y1="415" x2="865" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="86" y="420" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#475569">0</text><line x1="100" y1="349" x2="865" y2="349" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="86" y="354" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#475569">500</text><line x1="100" y1="283" x2="865" y2="283" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="86" y="288" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#475569">1000</text><line x1="100" y1="217" x2="865" y2="217" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="86" y="222" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#475569">1500</text><line x1="100" y1="151" x2="865" y2="151" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="86" y="156" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#475569">2000</text><line x1="100" y1="85" x2="865" y2="85" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="86" y="90" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#475569">2500</text><line x1="100" y1="85" x2="100" y2="415" stroke="#64748b"/>
+  <line x1="100" y1="415" x2="865" y2="415" stroke="#64748b"/><text x="100" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#334155">2012</text><text x="482.5" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#334155">2023</text><text x="865" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#334155">2024</text><polyline points="100,190.99599999999998 482.5,161.296 865,148.756" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="100" cy="190.99599999999998" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+      <text x="100" y="177.99599999999998" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#2563eb">1.697</text><circle cx="482.5" cy="161.296" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+      <text x="482.5" y="148.296" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#2563eb">1.922</text><circle cx="865" cy="148.756" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+      <text x="865" y="135.756" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#2563eb">2.017</text><line x1="100" y1="471" x2="132" y2="471" stroke="#2563eb" stroke-width="4"/>
+    <text x="142" y="476" font-family="Arial,sans-serif" font-size="14" fill="#334155">Rendimento (R$)</text></svg>
