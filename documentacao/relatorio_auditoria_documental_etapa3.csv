@@ -1,0 +1,7 @@
+indicador,numero_de_registros,status,fonte_conferida,ressalvas
+Pobreza,5,Confirmado,"Gráfico da SIS 2025; US$ 6,85 PPC 2017",Não representa trajetória anual completa; 2021 teve aumento.
+Extrema pobreza,5,Confirmado,"Gráfico da SIS 2025; US$ 2,15 PPC 2017",Não representa trajetória anual completa; 2021 teve aumento.
+Índice de Gini — com benefícios,5,Confirmado,Gráfico 6 da SIS 2025,Primeiras visitas em 2012–2019 e 2023–2024; quintas visitas em 2020–2022.
+Índice de Gini — sem benefícios,5,Confirmado com ressalva,Gráfico 6 da SIS 2025,Simulação contrafactual; não é observado nem causal; mesma ressalva de visitas.
+Participação dos programas sociais na renda total,3,Confirmado; fonte corrigida,Rendimento de Todas as Fontes 2024,"Participação na composição da renda média domiciliar per capita, não dos mais pobres."
+Rendimento médio domiciliar per capita,3,Confirmado; fonte corrigida,Tabela 2 da SIS 2025,Valores em reais médios de 2024; sem deflação adicional.
