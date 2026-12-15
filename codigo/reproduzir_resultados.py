@@ -1,13 +1,11 @@
-"""
-Reprodução descritiva do artigo: pobreza e transferências sociais no Brasil.
+"""Análise descritiva do artigo.
 Execute a partir da raiz do repositório:
     python codigo/reproduzir_resultados.py
-Requisitos: pandas, matplotlib
-Entrada: dados/base_indicadores_pobreza_transferencias_2012_2024_corrigida.csv
-Saídas: resultados_reproduzidos/resumo_variacoes.csv e gráficos PNG.
+Requisitos: pandas e matplotlib.
 Não estima modelos causais ou preditivos.
 """
 from pathlib import Path
+import re
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -22,63 +20,61 @@ missing = required - set(df.columns)
 if missing:
     raise ValueError(f"Colunas ausentes: {sorted(missing)}")
 
+if df.duplicated(["ano", "indicador"]).any():
+    raise ValueError("A base contém duplicações de indicador-ano.")
+
 print("Dimensão:", df.shape)
+print("Indicadores:", df["indicador"].nunique())
 print("Valores ausentes:", int(df.isna().sum().sum()))
 print("Duplicações indicador-ano:", int(df.duplicated(["ano", "indicador"]).sum()))
-if df.duplicated(["ano", "indicador"]).any():
-    raise ValueError("Há duplicações de indicador-ano.")
 
 rows = []
 for indicador, grupo in df.groupby("indicador"):
     grupo = grupo.sort_values("ano")
     inicial, final = grupo.iloc[0], grupo.iloc[-1]
     delta = float(final["valor"] - inicial["valor"])
-    relativo = (delta / float(inicial["valor"]) * 100) if inicial["valor"] != 0 else None
+    relativo = delta / float(inicial["valor"]) * 100 if inicial["valor"] else None
+    maior = grupo.loc[grupo["valor"].idxmax()]
     rows.append({
         "indicador": indicador,
+        "n": len(grupo),
         "ano_inicial": int(inicial["ano"]),
         "valor_inicial": float(inicial["valor"]),
+        "ano_maior_valor": int(maior["ano"]),
+        "maior_valor": float(maior["valor"]),
         "ano_final": int(final["ano"]),
         "valor_final": float(final["valor"]),
         "variacao_absoluta": delta,
         "variacao_relativa_pct": relativo,
-        "n": len(grupo),
     })
 resumo = pd.DataFrame(rows)
 resumo.to_csv(OUT / "resumo_variacoes.csv", index=False, encoding="utf-8-sig")
 print(resumo.to_string(index=False))
 
+def safe_name(value):
+    return re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
+
 for indicador, grupo in df.groupby("indicador"):
     grupo = grupo.sort_values("ano")
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.plot(grupo["ano"], grupo["valor"], marker="o")
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    if len(grupo) < 6:
+        ax.bar(grupo["ano"].astype(str), grupo["valor"])
+    elif "Gini" in indicador:
+        # Separar visualmente os blocos de primeira e quinta visita da PNAD.
+        first = grupo[grupo["ano"].between(2012, 2019) | grupo["ano"].between(2023, 2024)]
+        fifth = grupo[grupo["ano"].between(2020, 2022)]
+        ax.plot(first["ano"], first["valor"], marker="o", label="Primeiras visitas")
+        ax.plot(fifth["ano"], fifth["valor"], marker="o", label="Quintas visitas")
+        ax.legend()
+    else:
+        ax.plot(grupo["ano"], grupo["valor"], marker="o")
+        ax.set_xticks(grupo["ano"])
     ax.set_title(indicador)
     ax.set_xlabel("Ano")
     ax.set_ylabel(grupo["unidade"].iloc[0])
-    ax.set_xticks(grupo["ano"])
-    ax.grid(True, alpha=0.25)
-    for x, y in zip(grupo["ano"], grupo["valor"]):
-        ax.annotate(f"{y:g}", (x, y), xytext=(0, 6),
-                    textcoords="offset points", ha="center", fontsize=8)
+    ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
-    safe = "".join(c if c.isalnum() else "_" for c in indicador).strip("_")
-    fig.savefig(OUT / f"{safe}.png", dpi=180)
+    fig.savefig(OUT / f"{safe_name(indicador)}.png", dpi=180)
     plt.close(fig)
 
-a = df[df["indicador"] == "Índice de Gini — com benefícios"].sort_values("ano")
-b = df[df["indicador"] == "Índice de Gini — sem benefícios"].sort_values("ano")
-if len(a) and len(b):
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.plot(a["ano"], a["valor"], marker="o", label="Com benefícios")
-    ax.plot(b["ano"], b["valor"], marker="o", label="Sem benefícios (simulação)")
-    ax.set_title("Índice de Gini: com e sem benefícios")
-    ax.set_xlabel("Ano")
-    ax.set_ylabel("Índice")
-    ax.set_xticks(a["ano"])
-    ax.grid(True, alpha=0.25)
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(OUT / "comparacao_gini.png", dpi=180)
-    plt.close(fig)
-
-print(f"Arquivos salvos em: {OUT.resolve()}")
+print("Resultados salvos em:", OUT.resolve())
