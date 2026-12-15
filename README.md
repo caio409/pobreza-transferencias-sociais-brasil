@@ -3,78 +3,116 @@
 **Autor:** Caio Miranda Santos  
 **Instituição:** Universidade Federal de Juiz de Fora (UFJF)
 
-## Sobre o projeto
+Este repositório reúne o artigo, a base de dados, a documentação das fontes, a auditoria documental e os arquivos de reprodução computacional. A análise utiliza estatísticas agregadas do IBGE e tem caráter descritivo.
 
-Este repositório reúne os materiais do artigo acadêmico **“Pobreza monetária e transferências sociais no Brasil: uma análise descritiva entre 2012 e 2024”**. O estudo descreve indicadores agregados de pobreza monetária, extrema pobreza, desigualdade de renda, participação de programas sociais na renda total e rendimento domiciliar per capita.
+## Comece por aqui: roteiro de leitura
 
-**Pergunta de pesquisa:** Como evoluíram os indicadores de pobreza monetária e desigualdade de renda no Brasil entre 2012 e 2024 e o que os indicadores agregados revelam sobre a participação das transferências sociais na distribuição de renda?
+O material foi organizado para que a leitura possa ser feita nesta ordem:
 
-## Organização do repositório
+1. **[Artigo completo](artigo/artigo_completo.md)** — apresenta a pergunta de pesquisa, o referencial teórico, os métodos, os resultados, as limitações e as referências. As figuras aparecem junto à discussão.
+2. **[Caderno de figuras](figuras/galeria_figuras.md)** — reúne os cinco gráficos em uma página própria, com legendas e fontes, para facilitar a visualização.
+3. **[Base de dados](dados/base_indicadores_pobreza_transferencias_2012_2024_corrigida.csv)** — arquivo CSV com as 59 observações utilizadas.
+4. **[Documentação das fontes](dados/documentacao_fontes_indicadores_corrigida.csv)** — identifica as publicações, links, indicadores e ressalvas.
+5. **[Relatório de auditoria](documentacao/relatorio_auditoria_documental_etapa3.csv)** — resume as conferências de valores, a cobertura das séries e os limites de comparação.
+6. **[Notebook de análise](notebooks/analise_descritiva_pobreza_transferencias.ipynb)** — permite acompanhar as etapas de leitura, verificação, cálculos e gráficos.
+7. **[Script Python](codigo/reproduzir_resultados.py)** — reproduz as verificações, as tabelas de variação e os gráficos.
 
-- `artigo/artigo_completo.md`: versão integral em Markdown, para leitura direta no GitHub.
-- `dados/base_indicadores_pobreza_transferencias_2012_2024_corrigida.csv`: base principal.
-- `dados/documentacao_fontes_indicadores_corrigida.csv`: dicionário e registro das fontes.
-- `documentacao/relatorio_auditoria_documental_etapa3.csv`: relatório de auditoria documental.
-- `notebooks/analise_descritiva_pobreza_transferencias.ipynb`: notebook Jupyter.
-- `codigo/reproduzir_resultados.py`: script Python.
-- `figuras/`: gráficos em SVG, visualizáveis diretamente pelo GitHub.
+## Pergunta e objetivo
+
+**Pergunta de pesquisa:** como evoluíram os indicadores de pobreza monetária e desigualdade de renda no Brasil entre 2012 e 2024 e como se comportaram, no mesmo período, os indicadores agregados de renda associados aos programas sociais?
+
+**Objetivo:** descrever a evolução dos indicadores disponíveis e discutir o que eles permitem — e não permitem — concluir sobre a participação das transferências sociais.
+
+## Resumo dos dados
+
+A base contém **59 observações, seis indicadores e sete colunas**. As séries anuais cobrem 2012–2024 para pobreza, extrema pobreza e Gini com e sem benefícios sociais. Os outros dois indicadores possuem anos selecionados, conforme a disponibilidade das publicações.
+
+| Indicador | Anos disponíveis na base | Observações |
+|---|---|---:|
+| Pobreza monetária | 2012–2024, anual | 13 |
+| Extrema pobreza monetária | 2012–2024, anual | 13 |
+| Gini com benefícios | 2012–2024, anual | 13 |
+| Gini sem benefícios (simulação do IBGE) | 2012–2024, anual | 13 |
+| Participação dos programas sociais na renda média domiciliar per capita | 2012, 2019, 2023 e 2024 | 4 |
+| Rendimento médio domiciliar per capita, em reais médios de 2024 | 2012, 2023 e 2024 | 3 |
+
+As colunas do arquivo principal são \`ano\`, \`indicador\`, \`valor\`, \`unidade\`, \`conceito_ou_recorte\`, \`observacoes_metodologicas\` e \`fonte\`.
 
 ## Método e escopo
 
-- Pesquisa quantitativa, documental, descritiva e exploratória.
-- Utiliza estatísticas públicas agregadas do IBGE; não utiliza microdados nem registros individuais.
-- Não estima efeitos causais, não realiza previsões e não utiliza modelos econométricos ou de aprendizado de máquina no artigo final.
-- Não interpola nem extrapola anos sem observações.
-- A cobertura temporal varia entre indicadores; cada série deve ser interpretada conforme seus anos, conceitos, universos e unidades.
-- O Gini “sem benefícios” é um cenário simulado/contrafactual indicado pela fonte, não um valor observado nem uma estimativa causal produzida neste trabalho.
-- A participação de programas sociais na renda total não equivale à parcela recebida especificamente pelas famílias mais pobres.
+- Pesquisa quantitativa, documental e descritiva.
+- Utiliza estatísticas públicas agregadas do IBGE; não utiliza microdados individuais.
+- Não estima regressões, não realiza testes de hipótese, não faz previsões e não identifica efeitos causais.
+- Não interpola nem extrapola os anos sem observações.
+- As comparações respeitam a cobertura e a definição de cada indicador.
 
-## Gráficos
+## Cuidados para interpretar os resultados
 
-- [Pobreza monetária](figuras/pobreza.svg)
-- [Extrema pobreza](figuras/extrema_pobreza.svg)
-- [Gini com e sem benefícios](figuras/gini.svg)
-- [Participação dos programas sociais](figuras/programas_sociais.svg)
-- [Rendimento médio domiciliar per capita](figuras/rendimento_medio.svg)
+1. **Gini sem benefícios:** é uma simulação/contrafactual publicada pelo IBGE, não uma medida observada de desigualdade sem transferências e não uma estimativa causal produzida pelo autor.
+2. **Visitas da PNAD Contínua:** a série do Gini utiliza primeiras visitas em 2012–2019 e 2023–2024 e quintas visitas em 2020–2022. O artigo sinaliza essa diferença e interrompe as linhas do gráfico na mudança de visita.
+3. **Programas sociais na renda:** o percentual se refere à composição do rendimento médio mensal real domiciliar per capita. Não mede a proporção da renda recebida exclusivamente pelas famílias mais pobres.
+4. **Cobertura desigual:** participação dos programas sociais e rendimento médio não possuem observações anuais completas na base. Não foram criados valores para os anos ausentes.
+5. **Interpretação causal:** mudanças simultâneas em pobreza, desigualdade e transferências não provam que os programas tenham causado as variações observadas.
 
-## Fontes
+## Figuras
 
-Os arquivos CSV registram as fontes, unidades, recortes e ressalvas de cada indicador. As principais referências institucionais são as publicações da Síntese de Indicadores Sociais e da PNAD Contínua do IBGE.
+Os cinco gráficos estão incorporados ao artigo e também disponíveis separadamente em [figuras/](figuras/). A [galeria de figuras](figuras/galeria_figuras.md) mostra os gráficos em sequência, com as legendas e as fontes.
 
-- IBGE — [Síntese de Indicadores Sociais](https://www.ibge.gov.br/estatisticas/sociais/populacao/9221-sintese-de-indicadores-sociais.html)
-- IBGE — [PNAD Contínua](https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html)
-- [Portal do IBGE](https://www.ibge.gov.br/)
+## Como reproduzir a análise
 
-## Como reproduzir
+### Opção 1 — Google Colab
 
-### Notebook (Google Colab ou Jupyter)
+Abra o [notebook no Google Colab](https://colab.research.google.com/github/caio409/pobreza-transferencias-sociais-brasil/blob/main/notebooks/analise_descritiva_pobreza_transferencias.ipynb). O notebook está preparado para clonar este repositório e localizar a pasta \`dados/\` automaticamente quando for aberto em um ambiente Colab sem os arquivos locais.
 
-1. Abra `notebooks/analise_descritiva_pobreza_transferencias.ipynb`.
-2. Disponibilize os dois CSVs da pasta `dados/` no ambiente de execução.
-3. Execute as células na ordem. O notebook utiliza `pandas` e `matplotlib` para conferir a base, calcular estatísticas descritivas e gerar gráficos.
+### Opção 2 — Python no computador
 
-### Script local
+Requisitos: Python 3.10 ou superior, \`pandas\` e \`matplotlib\`.
 
-Requisitos: Python 3.10 ou superior, `pandas` e `matplotlib`.
-
-```bash
+\`\`\`bash
+git clone https://github.com/caio409/pobreza-transferencias-sociais-brasil.git
+cd pobreza-transferencias-sociais-brasil
 pip install pandas matplotlib
 python codigo/reproduzir_resultados.py
-```
+\`\`\`
 
-Execute o comando a partir da raiz do repositório. O script grava tabelas e gráficos derivados em uma pasta de resultados. A análise é exclusivamente descritiva.
+O script lê a base da pasta \`dados/\` e grava a tabela de variações e os gráficos em \`resultados_reproduzidos/\`. Para executar o notebook localmente, abra o arquivo \`.ipynb\` na raiz do repositório usando Jupyter Notebook ou JupyterLab.
 
-## Limitações e cuidados de interpretação
+## Estrutura de pastas
 
-1. A cobertura temporal varia entre indicadores; as comparações são feitas apenas entre observações disponíveis.
-2. Diferenças de visita da PNAD e de definições estatísticas devem ser consideradas na leitura do Gini.
-3. A série de Gini sem benefícios é simulada/contrafactual, conforme a fonte.
-4. A participação dos programas sociais na renda total não isola os domicílios pobres.
-5. A análise é descritiva e não permite atribuir causalmente mudanças de pobreza ou desigualdade às transferências sociais.
+\`\`\`text
+.
+├── README.md
+├── artigo/
+│   └── artigo_completo.md
+├── codigo/
+│   └── reproduzir_resultados.py
+├── dados/
+│   ├── base_indicadores_pobreza_transferencias_2012_2024_corrigida.csv
+│   └── documentacao_fontes_indicadores_corrigida.csv
+├── documentacao/
+│   └── relatorio_auditoria_documental_etapa3.csv
+├── figuras/
+│   ├── galeria_figuras.md
+│   ├── figura1_pobreza.svg
+│   ├── figura2_extrema_pobreza.svg
+│   ├── figura3_gini.svg
+│   ├── figura4_participacao_programas.svg
+│   └── figura5_rendimento_medio.svg
+└── notebooks/
+    └── analise_descritiva_pobreza_transferencias.ipynb
+\`\`\`
+
+## Fontes oficiais
+
+- IBGE — [Síntese de Indicadores Sociais 2025](https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/71016b2eb0a5feb8f7685271b1233db7.pdf): séries de pobreza, extrema pobreza e Gini; Tabela 2.5 para rendimento médio.
+- IBGE — [Apresentação da PNAD Contínua: Rendimento de Todas as Fontes 2024](https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/3f1dbea69bb322fa257280c9a282f2dc.pdf): Tabela 7429, utilizada para participação dos programas sociais na composição da renda.
+- IBGE — [Informativo Rendimento de Todas as Fontes 2024](https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102174_informativo.pdf): publicação complementar para os valores de 2019, 2023 e 2024.
+
+Os detalhes de cada indicador, as unidades e as notas de comparabilidade estão nos arquivos CSV da pasta \`dados/\`.
 
 ## Uso de inteligência artificial
 
-O autor declara que utilizou o ChatGPT como ferramenta de apoio à organização, revisão e documentação do trabalho. A responsabilidade pelo conteúdo final permanece com o autor.
+O autor declara o uso do ChatGPT como apoio à organização, revisão textual, discussão metodológica, conferência descritiva e elaboração do código de tratamento e visualização. Não foram utilizadas as ferramentas Gemini, NotebookLM ou Claude. A seleção dos dados, a conferência das fontes e a responsabilidade pelo conteúdo final são do autor.
 
 ## Referência do trabalho
 
